@@ -812,23 +812,26 @@
 
       /* ── 목차 칩 활성 표시 ─────────────────────── */
       var chips = Array.prototype.slice.call(navEl.querySelectorAll(".chip"));
+      var navInner = navEl.querySelector(".quicknav-inner");
       function updateActive(id) {
         chips.forEach(function (c) {
-          c.classList.toggle("is-active", c.dataset.id === id);
+          var on = c.dataset.id === id;
+          c.classList.toggle("is-active", on);
+          if (on && navInner && navInner.scrollWidth > navInner.clientWidth) {
+            /* 좁은 화면에서 선택한 칩이 가운데 보이도록 목차 가로 스크롤 */
+            var cr = c.getBoundingClientRect();
+            var ir = navInner.getBoundingClientRect();
+            navInner.scrollTo({
+              left: navInner.scrollLeft + (cr.left + cr.width / 2) - (ir.left + ir.width / 2),
+              behavior: "smooth"
+            });
+          }
         });
       }
 
       var ticking = false;
       function onScroll() {
-        var navRect = navEl.getBoundingClientRect();
-        navEl.classList.toggle("is-stuck", navRect.top <= 0.5);
-        var offset = navEl.offsetHeight + 70;
-        var current = DATA.sections.length ? DATA.sections[0].id : null;
-        DATA.sections.forEach(function (s) {
-          var el = secEls[s.id];
-          if (el && el.getBoundingClientRect().top - offset <= 0) current = s.id;
-        });
-        if (current) updateActive(current);
+        navEl.classList.toggle("is-stuck", navEl.getBoundingClientRect().top <= 0.5);
         ticking = false;
       }
       window.addEventListener("scroll", function () {
@@ -887,6 +890,7 @@
         if (head) {
           var sec = head.closest(".acc");
           setOpen(sec, !sec.classList.contains("is-open"));
+          updateActive(sec.dataset.id);
           return;
         }
 
@@ -924,8 +928,12 @@
       }
       window.addEventListener("hashchange", function () { openFromHash(true); });
 
-      if (!openFromHash(false)) onScroll();
-      else window.requestAnimationFrame(function () { openFromHash(false); onScroll(); });
+      if (openFromHash(false)) {
+        window.requestAnimationFrame(function () { openFromHash(false); });
+      } else {
+        updateActive(DATA.sections.length ? DATA.sections[0].id : null);
+      }
+      onScroll();
     })();
   </script>
 </body>
