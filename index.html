@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2038">
+  <title>🏸 갈곶클럽 배드민턴 · 운영 안내</title>
+  <meta name="description" content="갈곶클럽 배드민턴 운영 안내 · 회칙 모음 — 신규가입자 안내문, 클럽 회칙·정관, 대회·교류전 안내를 한곳에서 확인하세요.">
+  <meta property="og:title" content="🏸 갈곶클럽 배드민턴 · 운영 안내">
+  <meta property="og:description" content="신규가입자 안내문, 클럽 회칙·정관, 대회·교류전 안내를 한곳에서 확인하세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nuipo2.github.io/galgot/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b2038'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8F%B8%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    /* ─────────────────────────────────────────────
+       기본 설정 · 색상
+       ───────────────────────────────────────────── */
+    :root {
+      --navy-950: #071528;
+      --navy-900: #0b2038;
+      --navy-800: #123157;
+      --ink: #132a47;
+      --ink-soft: #40556e;
+      --muted: #6a7b90;
+      --line: #e2e9f1;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --green-700: #0b7a56;
+      --green-600: #0e946a;
+      --green-500: #12b886;
+      --green-100: #e7f7f0;
+      --green-200: #bfe8d7;
+      --radius: 20px;
+      --shadow: 0 8px 24px rgba(12, 35, 66, .07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* ─────────────────────────────────────────────
+       상단 히어로
+       ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding: 46px 20px 42px;
+      background:
+        radial-gradient(120% 90% at 88% -10%, rgba(18, 184, 134, .38) 0%, rgba(18, 184, 134, 0) 55%),
+        linear-gradient(135deg, #071528 0%, #0b2038 45%, #123157 100%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green-500), #5eead4 45%, var(--green-600));
+    }
+    .hero-inner { position: relative; z-index: 2; max-width: 780px; margin: 0 auto; }
+    .hero-eyebrow {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      color: #7fe3c1;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(26px, 6.4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      line-height: 1.22;
+    }
+    .hero-sub {
+      margin: 10px 0 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: #b9d6cc;
+      letter-spacing: .01em;
+    }
+    .hero-court {
+      position: absolute;
+      right: -76px;
+      bottom: -46px;
+      width: min(64vw, 380px);
+      color: #fff;
+      opacity: .15;
+      transform: rotate(-6deg);
+      pointer-events: none;
+    }
+
+    /* ─────────────────────────────────────────────
+       상단 빠른 이동 목차 (스티키 칩)
+       ───────────────────────────────────────────── */
+    .quicknav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(241, 245, 249, .92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(13, 36, 64, .07);
+      transition: box-shadow .2s ease;
+    }
+    .quicknav.is-stuck { box-shadow: 0 6px 18px rgba(10, 30, 60, .09); }
+    .quicknav-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .quicknav-inner::-webkit-scrollbar { display: none; }
+
+    .chip {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1.5px solid #d7e0ea;
+      color: #1a3350;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.1;
+      text-decoration: none;
+      white-space: nowrap;
+      -webkit-tap-highlight-color: transparent;
+      transition: background .18s, color .18s, border-color .18s, transform .1s, box-shadow .18s;
+    }
+    .chip:hover { border-color: var(--green-500); }
+    .chip:active { transform: scale(.97); }
+    .chip:focus-visible { outline: 3px solid rgba(18, 184, 134, .5); outline-offset: 2px; }
+    .chip.is-active {
+      background: linear-gradient(135deg, var(--green-600), var(--green-700));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(11, 122, 86, .28);
+    }
+
+    /* ─────────────────────────────────────────────
+       본문 컨테이너
+       ───────────────────────────────────────────── */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
+    }
+
+    /* ─────────────────────────────────────────────
+       아코디언 카드
+       ───────────────────────────────────────────── */
+    .acc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      overflow: hidden;
+      scroll-margin-top: 76px;
+      transition: border-color .2s ease;
+    }
+    .acc.is-open { border-color: #bfe3d4; }
+    .acc-h { margin: 0; }
+
+    .acc-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px;
+      min-height: 68px;
+      border: 0;
+      background: transparent;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .acc-head:focus-visible { outline: 3px solid rgba(18, 184, 134, .55); outline-offset: -3px; border-radius: var(--radius); }
+
+    .acc-icon {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--green-100);
+      border: 1px solid var(--green-200);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      line-height: 1;
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .acc.is-open .acc-icon {
+      background: linear-gradient(135deg, var(--green-500), var(--green-700));
+      border-color: transparent;
+    }
+
+    .acc-titles { flex: 1; min-width: 0; }
+    .acc-title {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.01em;
+      line-height: 1.3;
+    }
+    .acc-subtitle {
+      display: block;
+      margin-top: 2px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .acc-badge {
+      flex: none;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #eef2f6;
+      color: #5c6f85;
+      letter-spacing: .02em;
+    }
+    .acc-badge.green { background: var(--green-100); color: var(--green-700); }
+
+    .acc-chevron {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      color: #7b8ca1;
+      transition: transform .28s ease, color .2s ease;
+    }
+    .acc.is-open .acc-chevron { transform: rotate(180deg); color: var(--green-700); }
+
+    /* 펼침/접힘 애니메이션 (grid-template-rows 0fr ↔ 1fr) */
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .34s cubic-bezier(.4, 0, .2, 1);
+    }
+    .acc.is-open .acc-body { grid-template-rows: 1fr; }
+    .acc-inner { overflow: hidden; min-height: 0; }
+    .acc-content {
+      padding: 16px 16px 20px;
+      border-top: 1px dashed #e3eaf2;
+    }
+
+    /* ─────────────────────────────────────────────
+       본문 블록 : 공통
+       ───────────────────────────────────────────── */
+    .lead {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      font-size: 15.5px;
+      line-height: 1.65;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--green-100);
+      border-left: 4px solid var(--green-500);
+      border-radius: 0 12px 12px 0;
+    }
+
+    /* ── 카드 블록 ── */
+    .card {
+      border: 1px solid #e6ecf3;
+      border-radius: 16px;
+      padding: 16px;
+      background: #fbfcfe;
+    }
+    .card + .card,
+    .card + .promise,
+    .card + .sign,
+    .promise + .sign { margin-top: 14px; }
+
+    .card-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .card-icon { font-size: 19px; line-height: 1; }
+    .card-title { margin: 0; font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+    .card-desc { margin: 0 0 12px; font-size: 14.5px; line-height: 1.6; color: var(--ink-soft); }
+    .card-desc.after { margin: 12px 0 4px; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .stats.single { grid-template-columns: 1fr; }
+    .stats.many .stat-value { font-size: 17px; }
+    .stat {
+      background: linear-gradient(180deg, #f1faf6 0%, #e9f7f1 100%);
+      border: 1px solid #cfeadd;
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+    .stat-label { font-size: 12px; font-weight: 700; color: #2a6b55; }
+    .stat-value {
+      margin-top: 3px;
+      font-size: 19px;
+      font-weight: 800;
+      color: #0c2442;
+      line-height: 1.28;
+      letter-spacing: -.01em;
+    }
+    .stat-sub { margin-top: 3px; font-size: 12px; color: #5c7085; line-height: 1.4; }
+
+    .rows { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid #e6ecf3;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .row-label { font-weight: 800; color: #0d2440; }
+    .row-text { color: var(--ink-soft); }
+
+    .steps { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .step {
+      display: flex;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #fff;
+      border: 1px solid #e6ecf3;
+      border-radius: 12px;
+    }
+    .step-num {
+      flex: none;
+      width: 22px;
+      height: 22px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--green-700);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .step-label { font-size: 14px; font-weight: 800; color: #0d2440; line-height: 1.4; }
+    .step-text { margin-top: 2px; font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
+
+    .checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .checks li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: #25394f;
+    }
+    .check-ico {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      border-radius: 50%;
+      background: var(--green-100);
+      border: 1px solid var(--green-200);
+      color: var(--green-700);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .note {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      background: #fff8e6;
+      border: 1px solid #ffe1a0;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #5a4b17;
+    }
+    .note-ico { flex: none; font-size: 15px; line-height: 1.35; }
+    .note-label { font-weight: 700; color: #6a5714; }
+    .note-text { font-weight: 800; color: #1c3150; font-size: 14.5px; }
+
+    /* ── 입금 계좌 블록 ── */
+    .account {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1.5px solid #b9e3d2;
+      background: linear-gradient(180deg, #f2fbf7 0%, #e9f7f1 100%);
+    }
+    .account-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 10px; }
+    .account-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--green-700);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      letter-spacing: .01em;
+    }
+    .account-desc { font-size: 12.5px; font-weight: 600; color: #2d5c4c; }
+    .account-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .account-info { min-width: 0; }
+    .account-line {
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b2038;
+      line-height: 1.25;
+      letter-spacing: .01em;
+    }
+    .acct-bank { color: var(--green-700); margin-right: 4px; }
+    .account-holder { margin-top: 3px; font-size: 13.5px; color: #40566c; }
+    .account-holder strong { color: #0b2038; font-weight: 800; }
+
+    .copy-btn {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #12b886, #0b7a56);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(11, 122, 86, .28);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .1s ease, background .2s ease, box-shadow .2s ease;
+    }
+    .copy-btn:active { transform: translateY(1px) scale(.99); }
+    .copy-btn:focus-visible { outline: 3px solid rgba(18, 184, 134, .5); outline-offset: 2px; }
+    .copy-btn.is-copied { background: #0b2038; box-shadow: none; }
+
+    /* ── 약속(인용) 블록 ── */
+    .promise {
+      position: relative;
+      overflow: hidden;
+      margin-top: 14px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      color: #fff;
+      background:
+        radial-gradient(120% 120% at 100% 0%, rgba(18, 184, 134, .38) 0%, rgba(18, 184, 134, 0) 55%),
+        linear-gradient(135deg, #0a1d35 0%, #0f3a4a 60%, #0c4f46 100%);
+    }
+    .promise::before {
+      content: "”";
+      position: absolute;
+      right: 14px;
+      top: -22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 110px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255, 255, 255, .08);
+    }
+    .promise-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #8ee9c6;
+      letter-spacing: .02em;
+    }
+    .promise-line { position: relative; margin: 0; font-size: 15.5px; line-height: 1.65; font-weight: 500; color: #e6f1f5; }
+    .promise-line + .promise-line { margin-top: 8px; font-size: 16.5px; font-weight: 700; color: #fff; }
+
+    .sign {
+      margin: 18px 0 2px;
+      text-align: right;
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b2038;
+      letter-spacing: -.01em;
+    }
+
+    /* ── 준비 중(자리 표시) 블록 ── */
+    .placeholder {
+      text-align: center;
+      padding: 26px 16px;
+      border: 1.5px dashed #c7d3e1;
+      border-radius: 14px;
+      background: #fafcfe;
+    }
+    .ph-ico { font-size: 24px; line-height: 1; }
+    .ph-heading { margin-top: 8px; font-size: 15.5px; font-weight: 800; color: #334963; }
+    .ph-text { margin-top: 5px; font-size: 13.5px; color: #6a7b90; line-height: 1.55; }
+
+    /* ─────────────────────────────────────────────
+       하단 푸터 · 토스트
+       ───────────────────────────────────────────── */
+    .site-footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 6px 16px 36px;
+      text-align: center;
+    }
+    .site-footer p { margin: 0; font-size: 12.5px; color: #7c8ca0; line-height: 1.6; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 100;
+      max-width: calc(100vw - 32px);
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #0b2038;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(7, 21, 40, .3);
+      opacity: 0;
+      transform: translate(-50%, 16px);
+      pointer-events: none;
+      transition: opacity .2s ease, transform .2s ease;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    /* 좁은 화면 보정 */
+    @media (max-width: 380px) {
+      .hero { padding: 38px 16px 34px; }
+      .container { padding: 14px 12px 24px; }
+      .acc-head { padding: 14px 12px; gap: 10px; }
+      .acc-content { padding: 14px 12px 18px; }
+      .card { padding: 14px 12px; }
+      .account-line { font-size: 19.5px; }
+      .copy-btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .quicknav, .toast { display: none !important; }
+      .acc { box-shadow: none; break-inside: avoid; }
+      .acc-body { grid-template-rows: 1fr !important; }
+      .acc-inner { overflow: visible !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 타이틀 -->
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">GALGOT BADMINTON CLUB</p>
+      <h1 class="hero-title">🏸 갈곶클럽 배드민턴</h1>
+      <p class="hero-sub">운영 안내 · 회칙 모음</p>
+    </div>
+    <!-- 배드민턴 코트 라인 장식 -->
+    <svg class="hero-court" viewBox="0 0 420 240" fill="none" aria-hidden="true">
+      <g stroke="currentColor" stroke-width="1.6">
+        <rect x="10" y="20" width="400" height="200" rx="3"/>
+        <line x1="10" y1="58" x2="410" y2="58"/>
+        <line x1="10" y1="182" x2="410" y2="182"/>
+        <line x1="150" y1="20" x2="150" y2="220"/>
+        <line x1="270" y1="20" x2="270" y2="220"/>
+        <line x1="150" y1="88" x2="270" y2="88"/>
+        <line x1="150" y1="152" x2="270" y2="152"/>
+        <line x1="210" y1="20" x2="210" y2="220" stroke-dasharray="4 6"/>
+        <line x1="10" y1="120" x2="150" y2="120"/>
+        <line x1="270" y1="120" x2="410" y2="120"/>
+      </g>
+    </svg>
+  </header>
+
+  <!-- 상단 빠른 이동 목차 (items.js 데이터로 자동 생성) -->
+  <nav class="quicknav" id="quicknav" aria-label="운영 안내 목차"></nav>
+
+  <!-- 아코디언 섹션 (items.js 데이터로 자동 생성) -->
+  <main class="container" id="sections"></main>
+
+  <!-- 하단 푸터 -->
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <!-- 복사 완료 토스트 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="container">
+      <p class="lead">이 페이지를 보려면 브라우저에서 JavaScript를 켜 주세요.</p>
+    </div>
+  </noscript>
+
+  <!-- 데이터 파일을 먼저 불러온 뒤 화면을 그립니다 -->
+  <script src="items.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.GALGOT_DATA || { sections: [] };
+      var sectionsEl = document.getElementById("sections");
+      var navEl = document.getElementById("quicknav");
+      var footerEl = document.getElementById("site-footer");
+      var toastEl = document.getElementById("toast");
+
+      /* HTML 특수문자 이스케이프 */
+      function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ── 블록 렌더러 ───────────────────────────── */
+      function renderStats(stats) {
+        if (!stats || !stats.length) return "";
+        var cls = stats.length >= 3 ? "stats many" : (stats.length === 1 ? "stats single" : "stats");
+        return '<div class="' + cls + '">' + stats.map(function (s) {
+          return '<div class="stat">' +
+            '<div class="stat-label">' + esc(s.label) + '</div>' +
+            '<div class="stat-value">' + esc(s.value) + '</div>' +
+            (s.sub ? '<div class="stat-sub">' + esc(s.sub) + '</div>' : '') +
+            '</div>';
+        }).join("") + '</div>';
+      }
+
+      function renderAccount(a) {
+        var label = a.copyLabel || "계좌 복사";
+        return '<div class="account">' +
+          '<div class="account-top">' +
+            '<span class="account-tag">🏦 ' + esc(a.tag || "입금 계좌") + '</span>' +
+            (a.desc ? '<span class="account-desc">' + esc(a.desc) + '</span>' : '') +
+          '</div>' +
+          '<div class="account-main">' +
+            '<div class="account-info">' +
+              '<div class="account-line"><span class="acct-bank">' + esc(a.bank) + '</span> ' + esc(a.number) + '</div>' +
+              '<div class="account-holder">예금주 <strong>' + esc(a.holder) + '</strong></div>' +
+            '</div>' +
+            '<button type="button" class="copy-btn" data-copy="' + esc(a.number) + '" data-label="' + esc(label) + '"' +
+              ' aria-label="' + esc(a.bank + " 계좌번호 " + a.number + " 복사") + '">' +
+              '<span class="copy-ico" aria-hidden="true">📋</span>' +
+              '<span class="copy-label">' + esc(label) + '</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+      }
+
+      function renderCard(b) {
+        var html = '<div class="card">';
+        html += '<div class="card-head"><span class="card-icon" aria-hidden="true">' + esc(b.icon || "") + '</span>' +
+                '<h3 class="card-title">' + esc(b.heading) + '</h3></div>';
+        if (b.desc) html += '<p class="card-desc">' + esc(b.desc) + '</p>';
+        html += renderStats(b.stats);
+        if (b.descAfter) html += '<p class="card-desc after">' + esc(b.descAfter) + '</p>';
+        if (b.rows && b.rows.length) {
+          html += '<div class="rows">' + b.rows.map(function (r) {
+            return '<div class="row"><span class="row-label">' + esc(r.label) + '</span>' +
+                   '<span class="row-text">' + esc(r.text) + '</span></div>';
+          }).join("") + '</div>';
+        }
+        if (b.steps && b.steps.length) {
+          html += '<div class="steps">' + b.steps.map(function (t, i) {
+            return '<div class="step"><span class="step-num" aria-hidden="true">' + (i + 1) + '</span>' +
+                   '<div class="step-body"><div class="step-label">' + esc(t.label) + '</div>' +
+                   '<div class="step-text">' + esc(t.text) + '</div></div></div>';
+          }).join("") + '</div>';
+        }
+        if (b.checks && b.checks.length) {
+          html += '<ul class="checks">' + b.checks.map(function (c) {
+            return '<li><span class="check-ico" aria-hidden="true">✓</span><span>' + esc(c) + '</span></li>';
+          }).join("") + '</ul>';
+        }
+        if (b.account) html += renderAccount(b.account);
+        if (b.note) {
+          html += '<div class="note"><span class="note-ico" aria-hidden="true">📌</span><div>' +
+                  (b.note.label ? '<div class="note-label">' + esc(b.note.label) + '</div>' : '') +
+                  '<div class="note-text">' + esc(b.note.text) + '</div></div></div>';
+        }
+        html += '</div>';
+        return html;
+      }
+
+      function renderBlock(b) {
+        switch (b.type) {
+          case "lead":
+            return '<p class="lead">' + esc(b.text) + '</p>';
+          case "card":
+            return renderCard(b);
+          case "account":
+            return renderAccount(b);
+          case "quote":
+            return '<div class="promise">' +
+              '<div class="promise-head"><span aria-hidden="true">' + esc(b.icon || "🤝") + '</span><span>' + esc(b.heading) + '</span></div>' +
+              (b.lines || []).map(function (line) {
+                return '<p class="promise-line">' + esc(line) + '</p>';
+              }).join("") +
+            '</div>';
+          case "sign":
+            return '<p class="sign">' + esc(b.text) + '</p>';
+          case "placeholder":
+            return '<div class="placeholder">' +
+              '<div class="ph-ico" aria-hidden="true">🛠️</div>' +
+              '<div class="ph-heading">' + esc(b.heading) + '</div>' +
+              (b.text ? '<div class="ph-text">' + esc(b.text) + '</div>' : '') +
+            '</div>';
+          default:
+            return "";
+        }
+      }
+
+      /* ── 섹션 렌더러 ───────────────────────────── */
+      function renderSection(s) {
+        var open = !!s.open;
+        var badge = s.badge
+          ? '<span class="acc-badge' + (s.badgeTone === "green" ? " green" : "") + '">' + esc(s.badge) + '</span>'
+          : "";
+        return '<section class="acc' + (open ? " is-open" : "") + '" id="' + esc(s.id) + '" data-id="' + esc(s.id) + '">' +
+          '<h2 class="acc-h">' +
+            '<button type="button" class="acc-head" aria-expanded="' + open + '" aria-controls="' + esc(s.id) + '-body">' +
+              '<span class="acc-icon" aria-hidden="true">' + esc(s.icon || "📄") + '</span>' +
+              '<span class="acc-titles">' +
+                '<span class="acc-title">' + esc(s.title) + '</span>' +
+                (s.subtitle ? '<span class="acc-subtitle">' + esc(s.subtitle) + '</span>' : '') +
+              '</span>' +
+              badge +
+              '<span class="acc-chevron" aria-hidden="true">' +
+                '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>' +
+              '</span>' +
+            '</button>' +
+          '</h2>' +
+          '<div class="acc-body" id="' + esc(s.id) + '-body">' +
+            '<div class="acc-inner"><div class="acc-content">' +
+              (s.blocks || []).map(renderBlock).join("") +
+            '</div></div>' +
+          '</div>' +
+        '</section>';
+      }
+
+      /* ── 목차 칩 렌더러 ────────────────────────── */
+      function renderNav() {
+        navEl.innerHTML = '<div class="quicknav-inner">' + DATA.sections.map(function (s) {
+          return '<a class="chip" href="#' + esc(s.id) + '" data-id="' + esc(s.id) + '">' +
+            '<span aria-hidden="true">' + esc(s.icon || "📄") + '</span>' + esc(s.chip || s.title) +
+            '</a>';
+        }).join("") + '</div>';
+      }
+
+      /* ── 초기 렌더 ─────────────────────────────── */
+      renderNav();
+      sectionsEl.innerHTML = DATA.sections.map(renderSection).join("");
+      footerEl.innerHTML = '<p>최종 업데이트: ' + esc(DATA.updated) + ' · ' +
+        esc(DATA.footerNote || "추가/수정 사항은 운영진에게 문의해 주세요.") + '</p>';
+
+      var secEls = {};
+      Array.prototype.forEach.call(sectionsEl.querySelectorAll(".acc"), function (el) {
+        secEls[el.dataset.id] = el;
+      });
+
+      /* 펼침 상태 적용 (접힌 본문은 탭·스크린리더에서 제외) */
+      function setOpen(sec, open) {
+        sec.classList.toggle("is-open", open);
+        var btn = sec.querySelector(".acc-head");
+        var body = sec.querySelector(".acc-body");
+        btn.setAttribute("aria-expanded", String(open));
+        if ("inert" in body) body.inert = !open;
+        body.setAttribute("aria-hidden", String(!open));
+      }
+      Object.keys(secEls).forEach(function (id) {
+        setOpen(secEls[id], secEls[id].classList.contains("is-open"));
+      });
+
+      /* ── 목차 칩 활성 표시 ─────────────────────── */
+      var chips = Array.prototype.slice.call(navEl.querySelectorAll(".chip"));
+      function updateActive(id) {
+        chips.forEach(function (c) {
+          c.classList.toggle("is-active", c.dataset.id === id);
+        });
+      }
+
+      var ticking = false;
+      function onScroll() {
+        var navRect = navEl.getBoundingClientRect();
+        navEl.classList.toggle("is-stuck", navRect.top <= 0.5);
+        var offset = navEl.offsetHeight + 70;
+        var current = DATA.sections.length ? DATA.sections[0].id : null;
+        DATA.sections.forEach(function (s) {
+          var el = secEls[s.id];
+          if (el && el.getBoundingClientRect().top - offset <= 0) current = s.id;
+        });
+        if (current) updateActive(current);
+        ticking = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(onScroll);
+        }
+      }, { passive: true });
+
+      /* ── 목차 칩 클릭 → 해당 섹션 펼치고 이동 ── */
+      navEl.addEventListener("click", function (e) {
+        var a = e.target.closest ? e.target.closest("a.chip") : null;
+        if (!a) return;
+        e.preventDefault();
+        var id = a.dataset.id;
+        var sec = secEls[id];
+        if (!sec) return;
+        setOpen(sec, true);
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (history.replaceState) history.replaceState(null, "", "#" + id);
+        updateActive(id);
+      });
+
+      /* ── 아코디언 열기/닫기 + 계좌 복사 ────────── */
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+          } catch (err) {
+            reject(err);
+          }
+          document.body.removeChild(ta);
+        });
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2200);
+      }
+
+      sectionsEl.addEventListener("click", function (e) {
+        var head = e.target.closest ? e.target.closest(".acc-head") : null;
+        if (head) {
+          var sec = head.closest(".acc");
+          setOpen(sec, !sec.classList.contains("is-open"));
+          return;
+        }
+
+        var btn = e.target.closest ? e.target.closest(".copy-btn") : null;
+        if (btn) {
+          var text = btn.dataset.copy || "";
+          var label = btn.querySelector(".copy-label");
+          var ico = btn.querySelector(".copy-ico");
+          copyText(text).then(function () {
+            btn.classList.add("is-copied");
+            if (label) label.textContent = "복사됨!";
+            if (ico) ico.textContent = "✓";
+            showToast("계좌번호가 복사되었습니다");
+            setTimeout(function () {
+              btn.classList.remove("is-copied");
+              if (label) label.textContent = btn.dataset.label || "계좌 복사";
+              if (ico) ico.textContent = "📋";
+            }, 1800);
+          }).catch(function () {
+            showToast("복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요");
+          });
+        }
+      });
+
+      /* ── 주소의 #해시로 바로 열기 ──────────────── */
+      function openFromHash(smooth) {
+        var id = "";
+        try { id = decodeURIComponent((location.hash || "").replace(/^#/, "")); } catch (err) { id = ""; }
+        var sec = secEls[id];
+        if (!sec) return false;
+        setOpen(sec, true);
+        if (smooth) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        updateActive(id);
+        return true;
+      }
+      window.addEventListener("hashchange", function () { openFromHash(true); });
+
+      if (!openFromHash(false)) onScroll();
+      else window.requestAnimationFrame(function () { openFromHash(false); onScroll(); });
+    })();
+  </script>
+</body>
+</html>
