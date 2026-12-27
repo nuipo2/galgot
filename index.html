@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0b2038">
   <title>🏸 갈곶클럽 배드민턴 · 운영 안내</title>
-  <meta name="description" content="갈곶클럽 배드민턴 운영 안내 · 회칙 모음 — 신규가입자 안내문, 클럽 회칙·정관, 대회·교류전 안내를 한곳에서 확인하세요.">
+  <meta name="description" content="갈곶클럽 배드민턴 운영 안내 · 회칙 모음 — 신규가입자 안내문, 비상 연락망, 클럽 회칙·정관, 대회·교류전 안내를 한곳에서 확인하세요.">
   <meta property="og:title" content="🏸 갈곶클럽 배드민턴 · 운영 안내">
-  <meta property="og:description" content="신규가입자 안내문, 클럽 회칙·정관, 대회·교류전 안내를 한곳에서 확인하세요.">
+  <meta property="og:description" content="신규가입자 안내문, 비상 연락망, 클럽 회칙·정관, 대회·교류전 안내를 한곳에서 확인하세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nuipo2.github.io/galgot/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b2038'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%8F%B8%3C/text%3E%3C/svg%3E">
@@ -474,6 +474,75 @@
     .copy-btn:focus-visible { outline: 3px solid rgba(18, 184, 134, .5); outline-offset: 2px; }
     .copy-btn.is-copied { background: #0b2038; box-shadow: none; }
 
+    /* ── 비상 연락망 블록 ── */
+    .contacts { display: flex; flex-direction: column; gap: 10px; }
+    .contacts-desc { margin: 0 0 2px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .contact {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+      padding: 13px 14px;
+      border: 1px solid #e6ecf3;
+      border-radius: 16px;
+      background: #fbfcfe;
+    }
+    .contact-info { flex: 1 1 170px; min-width: 0; }
+    .contact-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+    .contact-role {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--green-100);
+      border: 1px solid var(--green-200);
+      color: var(--green-700);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: .01em;
+    }
+    .contact-name { font-size: 16px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+    .contact-phone {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0b2038;
+      letter-spacing: .01em;
+      line-height: 1.25;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .contact-phone:hover { color: var(--green-700); }
+    .contact-actions { display: flex; gap: 8px; flex: none; }
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 46px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #123157, #0b2038);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 5px 12px rgba(11, 32, 56, .22);
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .1s ease, background .2s ease;
+    }
+    .call-btn:active { transform: translateY(1px) scale(.99); }
+    .call-btn:focus-visible { outline: 3px solid rgba(18, 184, 134, .5); outline-offset: 2px; }
+    .contact .copy-btn { padding: 0 14px; box-shadow: none; white-space: nowrap; }
+    @media (max-width: 480px) {
+      .contact-actions { flex: 1 1 100%; }
+      .contact-actions .call-btn, .contact-actions .copy-btn { flex: 1; }
+    }
+
     /* ── 약속(인용) 블록 ── */
     .promise {
       position: relative;
@@ -572,7 +641,9 @@
       .acc-content { padding: 14px 12px 18px; }
       .card { padding: 14px 12px; }
       .account-line { font-size: 19.5px; }
-      .copy-btn { width: 100%; }
+      .contact { padding: 12px; }
+      .contact-phone { font-size: 19.5px; }
+      .account .copy-btn { width: 100%; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -686,6 +757,38 @@
         '</div>';
       }
 
+      function renderContacts(b) {
+        var items = b.items || [];
+        if (!items.length) return "";
+        var html = '<div class="contacts">';
+        if (b.desc) html += '<p class="contacts-desc">' + esc(b.desc) + '</p>';
+        html += items.map(function (c) {
+          var digits = String(c.phone || "").replace(/[^0-9+]/g, "");
+          var who = [c.role, c.name].filter(Boolean).join(" ");
+          return '<div class="contact">' +
+            '<div class="contact-info">' +
+              '<div class="contact-top">' +
+                '<span class="contact-role">' + esc(c.role) + '</span>' +
+                (c.name ? '<span class="contact-name">' + esc(c.name) + '</span>' : '') +
+              '</div>' +
+              '<a class="contact-phone" href="tel:' + esc(digits) + '" aria-label="' + esc(who + " " + c.phone + " 전화 걸기") + '">' + esc(c.phone) + '</a>' +
+            '</div>' +
+            '<div class="contact-actions">' +
+              '<a class="call-btn" href="tel:' + esc(digits) + '" aria-label="' + esc(who + " " + c.phone + " 전화 걸기") + '">' +
+                '<span aria-hidden="true">📞</span><span>전화</span>' +
+              '</a>' +
+              '<button type="button" class="copy-btn" data-copy="' + esc(c.phone) + '" data-label="복사"' +
+                ' data-toast="전화번호가 복사되었습니다" data-fail="복사가 안 되면 번호를 길게 눌러 복사해 주세요"' +
+                ' aria-label="' + esc(who + " 전화번호 " + c.phone + " 복사") + '">' +
+                '<span class="copy-ico" aria-hidden="true">📋</span>' +
+                '<span class="copy-label">복사</span>' +
+              '</button>' +
+            '</div>' +
+          '</div>';
+        }).join("") + '</div>';
+        return html;
+      }
+
       function renderCard(b) {
         var html = '<div class="card">';
         html += '<div class="card-head"><span class="card-icon" aria-hidden="true">' + esc(b.icon || "") + '</span>' +
@@ -729,6 +832,8 @@
             return renderCard(b);
           case "account":
             return renderAccount(b);
+          case "contacts":
+            return renderContacts(b);
           case "quote":
             return '<div class="promise">' +
               '<div class="promise-head"><span aria-hidden="true">' + esc(b.icon || "🤝") + '</span><span>' + esc(b.heading) + '</span></div>' +
@@ -903,14 +1008,14 @@
             btn.classList.add("is-copied");
             if (label) label.textContent = "복사됨!";
             if (ico) ico.textContent = "✓";
-            showToast("계좌번호가 복사되었습니다");
+            showToast(btn.dataset.toast || "계좌번호가 복사되었습니다");
             setTimeout(function () {
               btn.classList.remove("is-copied");
               if (label) label.textContent = btn.dataset.label || "계좌 복사";
               if (ico) ico.textContent = "📋";
             }, 1800);
           }).catch(function () {
-            showToast("복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요");
+            showToast(btn.dataset.fail || "복사가 안 되면 계좌번호를 길게 눌러 복사해 주세요");
           });
         }
       });

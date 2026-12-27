@@ -29,13 +29,14 @@
                    · checks : ["..."]                     체크리스트
                    · note   : { label?, text }            강조 안내 상자
      account     { type:"account", tag, desc?, bank, number, holder, copyLabel? }
+     contacts    { type:"contacts", desc?, items:[{ role, name?, phone }] }   연락처 목록 (전화 걸기·번호 복사 버튼 포함)
      quote       { type:"quote", icon, heading, lines:[...] }
      sign        { type:"sign", text }
      placeholder { type:"placeholder", heading, text? }
    ========================================================= */
 
 window.GALGOT_DATA = {
-  updated: "2026.12.23",
+  updated: "2026.12.27",
   footerNote: "추가/수정 사항은 운영진에게 문의해 주세요.",
 
   sections: [
@@ -161,13 +162,41 @@ window.GALGOT_DATA = {
     },
 
     /* ────────────────────────────────────────────────
-       2. 클럽 회칙 · 정관 (준비 중 — 접힌 상태)
+       2. 비상 연락망 (기본 펼침)
+       ──────────────────────────────────────────────── */
+    {
+      id: "contacts",
+      chip: "비상 연락망",
+      icon: "📞",
+      title: "비상 연락망",
+      subtitle: "회장 · 총무 · 운영이사 · 학교경비아저씨",
+      open: true,
+      blocks: [
+        {
+          type: "lead",
+          text: "긴급한 상황이나 클럽 운영 관련 문의가 필요할 때 아래 연락처로 연락해 주세요."
+        },
+        {
+          type: "contacts",
+          desc: "번호를 누르면 바로 전화 연결, 복사 버튼으로 번호를 복사할 수 있습니다.",
+          items: [
+            { role: "회장", name: "하종", phone: "010-7190-8264" },
+            { role: "총무", name: "장남준", phone: "010-8432-6383" },
+            { role: "운영이사", name: "이영규", phone: "010-5101-3989" },
+            { role: "학교경비아저씨", phone: "010-3759-9306" }
+          ]
+        }
+      ]
+    },
+
+    /* ────────────────────────────────────────────────
+       3. 클럽 회칙 · 정관 (준비 중 — 접힌 상태)
        ──────────────────────────────────────────────── */
     {
       id: "rules",
       chip: "회칙 · 정관",
       icon: "📜",
-      title: "2. 클럽 회칙 · 정관",
+      title: "3. 클럽 회칙 · 정관",
       subtitle: "클럽 운영 규정",
       badge: "준비 중",
       badgeTone: "gray",
@@ -182,13 +211,13 @@ window.GALGOT_DATA = {
     },
 
     /* ────────────────────────────────────────────────
-       3. 대회 · 교류전 안내 (준비 중 — 접힌 상태)
+       4. 대회 · 교류전 안내 (준비 중 — 접힌 상태)
        ──────────────────────────────────────────────── */
     {
       id: "tournament",
       chip: "대회 · 교류전",
       icon: "🏆",
-      title: "3. 대회 · 교류전 안내",
+      title: "4. 대회 · 교류전 안내",
       subtitle: "대회 일정 및 교류전 안내",
       badge: "준비 중",
       badgeTone: "gray",
